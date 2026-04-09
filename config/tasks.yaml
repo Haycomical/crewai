@@ -1,0 +1,38 @@
+---
+research_topic_analysis:
+  description: Conduct comprehensive research on the topic '{topic}'. Analyze the
+    subject matter to identify key subtopics, current trends, relevant insights, and
+    supporting facts. Search for recent developments, expert opinions, and important
+    details that would make for valuable blog content. Focus on gathering accurate,
+    up-to-date information from reliable sources.
+  expected_output: 'A detailed research summary including: topic breakdown with key
+    subtopics, important trends and insights, supporting facts and statistics, recent
+    developments, expert perspectives, and a suggested blog structure with potential
+    headings and main points to cover.'
+  agent: information_research_specialist
+write_blog_post:
+  description: Transform the research findings about '{topic}' into a compelling,
+    well-structured blog post. Create an engaging title, write a captivating introduction,
+    develop the main content with clear headings and subheadings, and conclude with
+    a strong ending. Ensure the content flows logically, maintains reader interest,
+    and effectively communicates the key insights from the research.
+  expected_output: 'A complete blog post with: an attention-grabbing title, engaging
+    introduction that hooks the reader, well-organized body content with clear headings
+    and subheadings, logical flow between sections, informative and engaging writing,
+    and a compelling conclusion. The post should be ready for review and editing.'
+  agent: content_writer
+  context:
+  - research_topic_analysis
+edit_and_polish_blog_post:
+  description: Review and refine the blog post about '{topic}' to achieve exceptional
+    quality. Check for grammar, spelling, and punctuation errors. Improve sentence
+    structure, readability, and overall flow. Ensure factual accuracy aligns with
+    the original research. Optimize the content for better engagement and basic SEO
+    principles. Polish the title if needed and enhance the overall presentation.
+  expected_output: 'A polished, publication-ready blog post with: corrected grammar
+    and spelling, improved readability and flow, enhanced title (if necessary), optimized
+    content structure, consistent tone throughout, fact-checked information, and overall
+    professional presentation suitable for publication.'
+  agent: content_editor
+  context:
+  - write_blog_post
